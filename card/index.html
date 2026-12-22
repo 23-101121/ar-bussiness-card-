@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ganna Fares — business card</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2313110f%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Georgia%22 font-style=%22italic%22 font-size=%2220%22 fill=%22%23f0643c%22 text-anchor=%22middle%22%3EG%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./card.css" />
+  </head>
+  <body>
+    <!-- The business card: 85 × 55 mm + 3 mm bleed on every side (91 × 61 mm).
+         Keep text inside the dashed safe line. Open with ?print for the
+         print layout (one side per page), ?side=front|back for one side. -->
+    <main class="sheet">
+      <section class="card card--front" id="front" aria-label="Front of the card (scan this side)">
+        <div class="wall" id="wall"></div>
+        <div class="fade"></div>
+        <div class="front__text">
+          <p class="logo"><span class="logo__first">GANNA</span><span class="logo__last">Fares</span></p>
+          <p class="roles" id="roles"></p>
+        </div>
+        <div class="scan">
+          <div class="qr" id="qr"></div>
+          <p class="scan__text">Scan, then point at this card</p>
+        </div>
+      </section>
+
+      <section class="card card--back" id="back" aria-label="Back of the card">
+        <p class="back__logo"><span>GANNA</span> <em>Fares</em></p>
+        <h1 class="back__title"><span>DIFFERENT SCREENS.</span><span>ONE <em>designer.</em></span></h1>
+        <ul class="links" id="links"></ul>
+        <p class="back__place" id="place"></p>
+      </section>
+    </main>
+    <script type="module" src="./card.js"></script>
+  </body>
+</html>

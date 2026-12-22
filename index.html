@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#13110f" />
+    <meta name="description" content="Ganna Fares — UI/UX designer. Point your phone at her business card." />
+    <title>Ganna Fares — AR business card</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2313110f%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Georgia%22 font-style=%22italic%22 font-size=%2220%22 fill=%22%23f0643c%22 text-anchor=%22middle%22%3EG%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="stage" class="stage"></div>
+
+    <!-- start: the camera needs a tap first (and so does sound) -->
+    <section id="start" class="start">
+      <p class="start__eyebrow">AR business card</p>
+      <h1 class="start__name"><span>GANNA</span><em>Fares</em></h1>
+      <p class="start__roles">UI/UX Designer · Digital Creative · Content Creator</p>
+      <p class="start__text">Point your camera at my card and it comes to life: my projects, a 3D laptop and my links.</p>
+      <button id="go" class="btn btn--accent" type="button">Start the camera</button>
+      <button id="view3d" class="btn" type="button">No card? See it in 3D</button>
+      <a class="start__link" href="./card/">Show the card on this screen ↗</a>
+      <p class="start__status" id="status" role="status"></p>
+    </section>
+
+    <!-- while scanning -->
+    <div id="scan" class="scan" hidden>
+      <div class="scan__frame"></div>
+      <p class="scan__text">Point at the card</p>
+    </div>
+
+    <!-- top bar while in AR / 3D -->
+    <header id="bar" class="bar" hidden>
+      <p class="bar__name">GANNA <em>Fares</em></p>
+      <button id="sound" class="bar__btn" type="button" aria-pressed="true">Sound on</button>
+      <button id="close" class="bar__btn" type="button">✕</button>
+    </header>
+
+    <!-- a project's details -->
+    <div id="sheet" class="sheet" hidden>
+      <div class="sheet__card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <img id="sheet-img" class="sheet__img" alt="" />
+        <p id="sheet-cat" class="sheet__cat"></p>
+        <h2 id="sheet-title" class="sheet__title"></h2>
+        <div class="sheet__actions">
+          <a id="sheet-page" class="btn btn--accent" target="_blank" rel="noopener">Open the project ↗</a>
+          <a id="sheet-video" class="btn" target="_blank" rel="noopener">▶ Watch the walkthrough</a>
+          <button id="sheet-close" class="btn btn--ghost" type="button">Back to the card</button>
+        </div>
+      </div>
+    </div>
+
+    <p id="toast" class="toast" role="status" hidden></p>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

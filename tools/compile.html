@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /><title>Compile AR targets</title></head>
+  <body>
+    <!-- Dev tool: turns the card pictures (tools/target-*.png, cropped from the card at trim size) into the
+         MindAR target file. Open it, wait, it downloads targets.mind → put
+         it in public/. Re-run after changing the card design. -->
+    <p id="status">Compiling…</p>
+    <script type="module">
+      import { Compiler } from 'mind-ar/dist/mindar-image.prod.js';
+      const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+      const imgs = await Promise.all(['./target-front.png', './target-back.png'].map(load));
+      const c = new Compiler();
+      const status = document.getElementById('status');
+      const data = await c.compileImageTargets(imgs, (p) => { status.textContent = `Compiling… ${p.toFixed(0)}%`; });
+      window.__points = data.map((d) => d.trackingData.map((t) => t.points.length));
+      const buf = await c.exportData();
+      window.__mind = btoa(Array.from(new Uint8Array(buf), (b) => String.fromCharCode(b)).join(''));
+      status.textContent = 'Done';
+      if (!navigator.webdriver) {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([buf])); a.download = 'targets.mind'; a.click();
+      }
+    </script>
+  </body>
+</html>

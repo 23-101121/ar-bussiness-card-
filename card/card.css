@@ -1,0 +1,64 @@
+/* Business card, real size in mm. 85 × 55 mm trim + 3 mm bleed = 91 × 61 mm.
+   Safe area: 4 mm inside the trim (7 mm from the bleed edge). */
+:root {
+  --bg: #13110f; --surface: #1e1a16; --text: #f2eadc; --soft: #d8cfc0; --muted: #a59b8b; --pink: #f0643c;
+  --display: Anton, Impact, sans-serif; --serif: 'Playfair Display', Georgia, serif; --body: Inter, system-ui, sans-serif;
+  --safe: 7mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #2a2622; color: var(--text); font-family: var(--body); }
+p, h1, ul { margin: 0; padding: 0; }
+
+.sheet { min-height: 100vh; display: flex; flex-wrap: wrap; gap: 12mm; align-items: center; justify-content: center; padding: 12mm; }
+.card { position: relative; width: 91mm; height: 61mm; overflow: hidden; background: var(--bg); flex: none; }
+/* on screen: big enough to scan from a phone */
+@media screen { .sheet .card { zoom: 2.2; box-shadow: 0 1mm 6mm rgba(0, 0, 0, 0.45); border-radius: 1.2mm; } }
+.only .card { zoom: 1 !important; box-shadow: none !important; border-radius: 0 !important; }
+.only .sheet { padding: 0; min-height: 0; display: block; }
+
+/* ---------- front (the AR side) ---------- */
+/* a tilted wall of her real project screens, like the website's intro */
+.wall {
+  position: absolute; right: -14mm; top: -16mm; width: 74mm; height: 96mm;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2mm; align-content: start;
+  transform: rotate(-12deg);
+}
+.wall__col { display: grid; gap: 2.2mm; }
+.wall__col:nth-child(2) { margin-top: 7mm; }
+.wall__col:nth-child(3) { margin-top: 2.5mm; }
+.wall img {
+  display: block; width: 100%; aspect-ratio: 16 / 11; object-fit: cover; object-position: top;
+  border-radius: 1.1mm; outline: 0.25mm solid rgba(242, 234, 220, 0.16); outline-offset: -0.25mm;
+}
+/* fades the wall into the dark side where the name sits */
+.fade { position: absolute; inset: 0; background: linear-gradient(260deg, rgba(19, 17, 15, 0) 38%, rgba(19, 17, 15, 0.88) 55%, var(--bg) 64%); }
+
+.front__text { position: absolute; left: var(--safe); top: var(--safe); text-align: left; }
+.logo { display: flex; flex-direction: column; align-items: flex-start; line-height: 0.92; }
+.logo__first { font-family: var(--display); font-size: 11.6mm; letter-spacing: 0.15mm; color: var(--text); }
+.logo__last { font-family: var(--serif); font-style: italic; font-size: 9.8mm; color: var(--pink); margin-top: -1mm; }
+.roles { margin-top: 2mm; font-size: 1.75mm; font-weight: 600; letter-spacing: 0.35mm; line-height: 1.55; color: var(--soft); text-transform: uppercase; }
+
+.scan { position: absolute; left: var(--safe); bottom: var(--safe); display: flex; flex-direction: column; align-items: flex-start; gap: 1.3mm; }
+.qr { width: 13mm; height: 13mm; padding: 1.1mm; border-radius: 1.3mm; background: var(--text); }
+.qr svg { display: block; width: 100%; height: 100%; }
+.scan__text { font-size: 1.6mm; font-weight: 600; line-height: 1.45; white-space: nowrap; letter-spacing: 0.2mm; text-align: left; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- back ---------- */
+.card--back { padding: var(--safe); display: flex; flex-direction: column; }
+.back__logo { font-family: var(--display); font-size: 3.4mm; letter-spacing: 0.1mm; }
+.back__logo em { font-family: var(--serif); color: var(--pink); }
+.back__title { margin-top: auto; display: flex; flex-direction: column; font-family: var(--display); font-weight: 400; font-size: 7.6mm; line-height: 1.02; letter-spacing: 0.1mm; }
+.back__title em { font-family: var(--serif); font-style: italic; color: var(--pink); font-size: 8.4mm; }
+.links { list-style: none; margin-top: 3.4mm; display: grid; grid-template-columns: auto 1fr auto 1fr; column-gap: 2mm; row-gap: 0.9mm; font-size: 1.8mm; line-height: 1.3; }
+.links dt, .links .k { color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.25mm; font-size: 1.45mm; align-self: center; }
+.links .v { color: var(--text); font-weight: 500; }
+.back__place { position: absolute; right: var(--safe); top: var(--safe); font-size: 1.6mm; font-weight: 600; letter-spacing: 0.3mm; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- print: one side per page, exact size ---------- */
+@page { size: 91mm 61mm; margin: 0; }
+@media print {
+  html, body { background: none; }
+  .sheet { display: block; padding: 0; min-height: 0; }
+  .card { zoom: 1; box-shadow: none; border-radius: 0; break-after: page; }
+}
